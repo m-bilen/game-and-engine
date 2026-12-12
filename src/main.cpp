@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cmath>
+#include <SDL3/SDL.h>
 
 struct Vec2 {
 	float x = 0.0f;
@@ -40,23 +41,27 @@ Vec2 normalize(Vec2 v) {
 
 int main()
 {
-	Vec2 position{ 3.0f, 0.0f };
-	Vec2 velocity{ 1.5f, -2.0f };
-	position = position + velocity;
-		std::cout << "Pos: " << position.x << ", " << position.y << "\n";
-
-		Vec2 v{ 3.0f, 4.0f };
-	std::cout << "Length: " << length(v) << "\n";
-
-	Vec2 a{ 5.0f, 5.0f };
-	Vec2 b{ 2.0f, 1.0f };
-	Vec2 diff = a - b;
-	std::cout << "Diff: " << diff.x << ", " << diff.y << "\n";
-	std::cout << "Distance: " << length(diff) << "\n";
-
-	Vec2 n = normalize(v);
-	std::cout << "Normalized: " << n.x << ", " << n.y << "\n";
-
-	std::cout << "Dot: " << dot(Vec2{ 1.0f, 0.0f }, Vec2{ 0.0f, 1.0f }) << "\n";
+	if (!SDL_Init(SDL_INIT_VIDEO)) {
+		std::cout << "SDL_Init failed: " << SDL_GetError() << "\n";
+		return 1;
+	}
+	SDL_Window* window = SDL_CreateWindow("game_and_engine", 1280, 720, 0);
+	if (window == nullptr) {
+		std::cout << "Window Failed: " << SDL_GetError() << "\n";
+		SDL_Quit();
+		return 1;
+	}
+	bool running = true;
+	while (running) {
+		SDL_Event event;
+		while (SDL_PollEvent(&event)) {
+			if (event.type == SDL_EVENT_QUIT) {
+				running = false;
+			}
+		}
+		SDL_Delay(16);
+		}
+	SDL_DestroyWindow(window);
+	SDL_Quit();
 	return 0;
 }
