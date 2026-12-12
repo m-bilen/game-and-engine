@@ -39,29 +39,100 @@ Vec2 normalize(Vec2 v) {
 	return Vec2{ v.x / len, v.y / len };
 }
 
-int main()
+class Sdl
 {
-	if (!SDL_Init(SDL_INIT_VIDEO)) {
-		std::cout << "SDL_Init failed: " << SDL_GetError() << "\n";
-		return 1;
+public:
+	Sdl()
+	{
+		m_ok = SDL_Init(SDL_INIT_VIDEO);
+		if (!m_ok)
+		{
+			std::cout << "SDL_INIT failed: " << SDL_GetError() << "\n";
+		}
 	}
-	SDL_Window* window = SDL_CreateWindow("game_and_engine", 1280, 720, 0);
-	if (window == nullptr) {
-		std::cout << "Window Failed: " << SDL_GetError() << "\n";
-		SDL_Quit();
-		return 1;
+	~Sdl() {
+		if (m_ok)
+		{
+			SDL_Quit();
+		}
 	}
-	bool running = true;
-	while (running) {
+	Sdl(const Sdl&) = delete;
+	Sdl& operator=(const Sdl&) = delete;
+	bool ok() const
+	{
+		return m_ok;
+	}
+private:
+	bool m_ok = false;
+};
+
+
+class Window
+{
+public:
+	Window(const char* title, int width, int height)
+	{
+		m_window = SDL_CreateWindow(title, width, height, 0);
+		if (m_window == nullptr)
+		{
+			std::cout << "Window failed: " << SDL_GetError() << "\n";
+			return;
+		}
+		m_open = true;
+	}
+
+	~Window()
+	{
+		if (m_window != nullptr)
+		{
+			SDL_DestroyWindow(m_window);
+		}
+	}
+
+	Window(const Window&) = delete;
+	Window& operator=(const Window&) = delete;
+
+	bool isOpen() const
+	{
+		return m_open;
+	}
+
+	void pollEvents()
+	{
 		SDL_Event event;
-		while (SDL_PollEvent(&event)) {
-			if (event.type == SDL_EVENT_QUIT) {
-				running = false;
+		while (SDL_PollEvent(&event))
+		{
+			if (event.type == SDL_EVENT_QUIT)
+			{
+				m_open = false;
 			}
 		}
+	}
+
+private:
+	SDL_Window* m_window = nullptr;
+	bool m_open = false;
+};
+
+int main()
+{
+	Sdl sdl;
+	if (!sdl.ok())
+	{
+		return 1;
+	}
+
+	Window window("game-and-engine", 1280, 720);
+	if (!window.isOpen())
+	{
+		return 1;
+	}
+
+	while (window.isOpen())
+	{
+		window.pollEvents();
 		SDL_Delay(16);
-		}
-	SDL_DestroyWindow(window);
-	SDL_Quit();
+	}
+
 	return 0;
 }
