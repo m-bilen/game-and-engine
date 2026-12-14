@@ -4,6 +4,12 @@
 #include <glad/glad.h>
 #include "engine/Sdl.h"
 #include "engine/Window.h"
+
+extern "C"
+{
+	__declspec(dllexport) unsigned long NvOptimusEnablement = 0x00000001;
+	__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
+}
 	
 int main()
 {
@@ -22,6 +28,7 @@ int main()
 
 	Color clearColor{ 0.10f, 0.12f, 0.18f, 1.0f };
 
+	
 	while (window.isOpen())
 	{
 		window.pollEvents();

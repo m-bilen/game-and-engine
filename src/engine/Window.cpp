@@ -2,11 +2,21 @@
 #include <iostream>
 #include <glad/glad.h>
 
+void APIENTRY glDebugCallback(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar* message, const void* userParam)
+{
+    if (severity == GL_DEBUG_SEVERITY_NOTIFICATION)
+    {
+        return;
+    }
+    std::cout << "[OpenGL]" << message << "\n";
+}
+
 Window::Window(const char* title, int width, int height)
 {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 6);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_DEBUG_FLAG);
 
     m_window = SDL_CreateWindow(title, width, height, SDL_WINDOW_OPENGL);
     if (m_window == nullptr)
@@ -28,6 +38,11 @@ Window::Window(const char* title, int width, int height)
         return;
     }
 
+    glEnable(GL_DEBUG_OUTPUT);
+    glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+    glDebugMessageCallback(glDebugCallback, nullptr);
+    std::cout << "GPU: " << glGetString(GL_RENDERER) << "\n";
+    std::cout << "OpenGL: " << glGetString(GL_VERSION) << "\n";
     SDL_GL_SetSwapInterval(1);
 
     m_open = true;
