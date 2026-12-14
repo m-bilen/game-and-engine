@@ -18,5 +18,11 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(SDL3)
 
-add_executable(game src/main.cpp)
+add_executable(game
+    src/main.cpp
+    src/engine/Vec2.cpp
+    src/engine/Sdl.cpp
+    src/engine/Window.cpp
+)
+target_include_directories(game PRIVATE src)
 target_link_libraries(game PRIVATE SDL3::SDL3-static)
