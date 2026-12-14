@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cmath>
-#include <SDL3/SDL.h>
+#include "engine/Color.h"
+#include <glad/glad.h>
 #include "engine/Sdl.h"
 #include "engine/Window.h"
 	
@@ -19,10 +20,15 @@ int main()
 		return 1;
 	}
 
+	Color clearColor{ 0.10f, 0.12f, 0.18f, 1.0f };
+
 	while (window.isOpen())
 	{
 		window.pollEvents();
-		SDL_Delay(16);
+		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
+		glClear(GL_COLOR_BUFFER_BIT);
+		window.swapBuffers();
+		
 	}
 
 	return 0;
