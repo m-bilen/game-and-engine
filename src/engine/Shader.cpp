@@ -26,7 +26,7 @@ Shader::Shader(const char* vertexKaynak, const char* fragmentKaynak) {
 	glLinkProgram(m_program);
 
 	GLint basarili = 0;
-	glGetProgramiv(m_program, GL_LINK_STATUS, &abartili);
+	glGetProgramiv(m_program, GL_LINK_STATUS, &basarili);
 	if (!basarili)
 	{
 		char hata[512];
@@ -35,6 +35,7 @@ Shader::Shader(const char* vertexKaynak, const char* fragmentKaynak) {
 	}
 	glDeleteShader(vs);
 	glDeleteShader(fs);
+}
 
 	Shader::~Shader() {
 		glDeleteProgram(m_program);
@@ -43,4 +44,3 @@ Shader::Shader(const char* vertexKaynak, const char* fragmentKaynak) {
 	{
 		glUseProgram(m_program);
 	}
-}
