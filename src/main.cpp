@@ -4,6 +4,7 @@
 #include "engine/Sdl.h"
 #include "engine/Window.h"
 #include <iostream>
+#include "engine/Shader.h"
 
 extern "C"
 {
@@ -64,56 +65,14 @@ void main()
 }
 			)";
 
-	GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-	glShaderSource(vs, 1, &vertexKaynak, nullptr);
-	glCompileShader(vs);
-
-	GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-	glShaderSource(fs, 1, &fragmentKaynak, nullptr);
-	glCompileShader(fs);
-
-	GLuint program = glCreateProgram();
-	glAttachShader(program, vs);
-	glAttachShader(program, fs);
-	glLinkProgram(program);
-
-
-
-	GLint basarili = 0;
-	glGetShaderiv(vs, GL_COMPILE_STATUS, &basarili);
-	if (!basarili)
-	{
-		char hata[512];
-		glGetShaderInfoLog(vs, 512, nullptr, hata);
-		std::cout << "Vertex shader hatasi: " << hata << "\n";
-	}
-	basarili = 0;
-	glGetShaderiv(fs, GL_COMPILE_STATUS, &basarili);
-	if (!basarili) {
-		char hata[512];
-		glGetShaderInfoLog(fs, 512, nullptr, hata);
-		std::cout << "Fragment shader hatasi: " << hata << "\n";
-	}
-
-	basarili = 0;
-	glGetProgramiv(program, GL_LINK_STATUS, &basarili);
-	if (!basarili) {
-		char hata[512];
-		glGetProgramInfoLog(program, 512, nullptr, hata);
-		std::cout << "Program shader hatasi: " << hata << "\n";
-
-	}
-
-	glDeleteShader(vs);
-	glDeleteShader(fs);
-		 
+	Shader shader(vertexKaynak, fragmentKaynak);
 	
 	while (window.isOpen())
 	{
 		window.pollEvents();
 		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
 		glClear(GL_COLOR_BUFFER_BIT);
-		glUseProgram(program);
+		shader.use();
 		glBindVertexArray(vao);
 		glDrawArrays(GL_TRIANGLES, 0, 3);
 		window.swapBuffers();
@@ -122,8 +81,6 @@ void main()
 
 	glDeleteVertexArrays(1, &vao);
 	glDeleteBuffers(1, &vbo);
-	glDeleteProgram(program);
-
 	return 0;
 }
 
