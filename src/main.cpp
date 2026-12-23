@@ -72,6 +72,12 @@ void main()
 		float delta = (float)(simdi - oncekiZaman) / 1000000000.0f;
 		oncekiZaman = simdi;
 		konum.x = konum.x + hiz * delta;
+		if (konum.x > 0.5f) {
+			hiz = -0.5;
+		}
+		else if (konum.x < -0.5f) {
+			hiz = 0.5;
+		}
 		shader.setVec2("uKonum", konum);
 		ucgen.draw();
 		window.swapBuffers();
