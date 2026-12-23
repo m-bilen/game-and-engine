@@ -60,13 +60,18 @@ void main()
 
 	Shader shader(vertexKaynak, fragmentKaynak);
 	Vec2 konum;
+	Uint64 oncekiZaman = SDL_GetTicksNS();
+	float hiz = 0.5f;
 	while (window.isOpen())
 	{
 		window.pollEvents();
 		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
 		glClear(GL_COLOR_BUFFER_BIT);
 		shader.use();
-		konum.x = konum.x + 0.005f;
+		Uint64 simdi = SDL_GetTicksNS();
+		float delta = (float)(simdi - oncekiZaman) / 1000000000.0f;
+		oncekiZaman = simdi;
+		konum.x = konum.x + hiz * delta;
 		shader.setVec2("uKonum", konum);
 		ucgen.draw();
 		window.swapBuffers();
