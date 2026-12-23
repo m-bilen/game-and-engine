@@ -41,9 +41,10 @@ int main()
 	const char* vertexKaynak = R"(
 		#version 460 core
 		layout(location = 0) in vec2 aPos;	
+		uniform vec2 uKonum;
 		void main()
 {
-	gl_Position = vec4(aPos, 0.0, 1.0);
+	gl_Position = vec4(aPos + uKonum, 0.0, 1.0);
 }
 	)";
 
@@ -58,13 +59,15 @@ void main()
 			)";
 
 	Shader shader(vertexKaynak, fragmentKaynak);
-	
+	Vec2 konum;
 	while (window.isOpen())
 	{
 		window.pollEvents();
 		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
 		glClear(GL_COLOR_BUFFER_BIT);
 		shader.use();
+		konum.x = konum.x + 0.005f;
+		shader.setVec2("uKonum", konum);
 		ucgen.draw();
 		window.swapBuffers();
 		

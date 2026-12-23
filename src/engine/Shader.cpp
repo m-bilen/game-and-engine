@@ -44,3 +44,8 @@ Shader::Shader(const char* vertexKaynak, const char* fragmentKaynak) {
 	{
 		glUseProgram(m_program);
 	}
+	void Shader::setVec2(const char* isim, const Vec2& deger) const
+	{
+		GLint yer = glGetUniformLocation(m_program, isim);
+		glProgramUniform2f(m_program, yer, deger.x, deger.y);
+	}
