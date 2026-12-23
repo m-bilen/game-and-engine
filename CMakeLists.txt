@@ -25,6 +25,8 @@ add_executable(game
     src/engine/Vec2.cpp
     src/engine/Sdl.cpp
     src/engine/Window.cpp
+	src/engine/Shader.cpp
+	src/engine/Mesh.cpp
  "src/engine/color.h")
 target_include_directories(game PRIVATE src)
 target_link_libraries(game PRIVATE SDL3::SDL3-static glad)

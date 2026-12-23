@@ -5,6 +5,7 @@
 #include "engine/Window.h"
 #include <iostream>
 #include "engine/Shader.h"
+#include "engine/Mesh.h"
 
 extern "C"
 {
@@ -29,22 +30,13 @@ int main()
 
 	Color clearColor{ 0.10f, 0.12f, 0.18f, 1.0f };
 
-	float koseler[] = {
+	std::vector<float> koseler = {
 		-0.5f, -0.5f,
 		0.5f, -0.5f,
 		0.0f, 0.5f
 	};
 
-	GLuint vbo = 0;
-	glCreateBuffers(1, &vbo);
-	glNamedBufferData(vbo, sizeof(koseler), koseler, GL_STATIC_DRAW);
-
-	GLuint vao = 0;
-	glCreateVertexArrays(1, &vao);
-	glVertexArrayVertexBuffer(vao, 0, vbo, 0, 2 * sizeof(float));
-	glEnableVertexArrayAttrib(vao, 0);
-	glVertexArrayAttribFormat(vao, 0, 2, GL_FLOAT, GL_FALSE, 0);
-	glVertexArrayAttribBinding(vao, 0, 0);
+	Mesh ucgen(koseler);
 
 	const char* vertexKaynak = R"(
 		#version 460 core
@@ -73,14 +65,12 @@ void main()
 		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
 		glClear(GL_COLOR_BUFFER_BIT);
 		shader.use();
-		glBindVertexArray(vao);
-		glDrawArrays(GL_TRIANGLES, 0, 3);
+		ucgen.draw();
 		window.swapBuffers();
 		
 	}
 
-	glDeleteVertexArrays(1, &vao);
-	glDeleteBuffers(1, &vbo);
+	
 	return 0;
 }
 
