@@ -57,7 +57,6 @@ void main()
 	FragColor = vec4(1.0, 0.5, 0.2, 1.0);
 }
 			)";
-
 	Shader shader(vertexKaynak, fragmentKaynak);
 	Vec2 konum;
 	Uint64 oncekiZaman = SDL_GetTicksNS();
@@ -71,13 +70,11 @@ void main()
 		Uint64 simdi = SDL_GetTicksNS();
 		float delta = (float)(simdi - oncekiZaman) / 1000000000.0f;
 		oncekiZaman = simdi;
-		konum.x = konum.x + hiz * delta;
-		if (konum.x > 0.5f) {
-			hiz = -0.5;
-		}
-		else if (konum.x < -0.5f) {
-			hiz = 0.5;
-		}
+		const bool* tuslar = SDL_GetKeyboardState(nullptr);
+		Vec2 yon;
+		yon.x = (float)(tuslar[SDL_SCANCODE_RIGHT] - tuslar[SDL_SCANCODE_LEFT]);
+		yon.y = (float)(tuslar[SDL_SCANCODE_UP] - tuslar[SDL_SCANCODE_DOWN]);
+		konum = konum + normalize(yon) * (hiz * delta);
 		shader.setVec2("uKonum", konum);
 		ucgen.draw();
 		window.swapBuffers();
