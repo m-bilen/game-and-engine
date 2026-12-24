@@ -12,6 +12,19 @@ extern "C"
 	__declspec(dllexport) unsigned long NvOptimusEnablement = 0x00000001;
 	__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
 }
+
+
+float sinirla(float deger, float en_az, float en_cok) {
+	if (deger >= en_cok) {
+		return deger = en_cok;
+	}
+	else if (deger <= en_az) {
+		return deger = en_az;
+	}
+	else {
+		return deger;
+	}
+}
 	
 int main()
 {
@@ -75,6 +88,8 @@ void main()
 		yon.x = (float)(tuslar[SDL_SCANCODE_RIGHT] - tuslar[SDL_SCANCODE_LEFT]);
 		yon.y = (float)(tuslar[SDL_SCANCODE_UP] - tuslar[SDL_SCANCODE_DOWN]);
 		konum = konum + normalize(yon) * (hiz * delta);
+		konum.x = sinirla(konum.x, -0.5f, 0.5f );
+		konum.y = sinirla(konum.y, -0.5f, 0.5f);
 		shader.setVec2("uKonum", konum);
 		ucgen.draw();
 		window.swapBuffers();
