@@ -27,6 +27,8 @@ add_executable(game
     src/engine/Window.cpp
 	src/engine/Shader.cpp
 	src/engine/Mesh.cpp
+	src/engine/File.cpp
  "src/engine/color.h")
+ target_compile_definitions(game PRIVATE SHADER_KLASORU="${CMAKE_SOURCE_DIR}/shaders")
 target_include_directories(game PRIVATE src)
 target_link_libraries(game PRIVATE SDL3::SDL3-static glad)

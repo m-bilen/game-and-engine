@@ -6,6 +6,7 @@
 #include <iostream>
 #include "engine/Shader.h"
 #include "engine/Mesh.h"
+#include "engine/File.h"
 
 extern "C"
 {
@@ -57,34 +58,9 @@ int main()
 
 	Mesh kare(koseler);
 
-	const char* vertexKaynak = R"(
-		#version 460 core
-		layout(location = 0) in vec2 aPos;	
-		uniform vec2 uKonum;
-		uniform float uOran;
-		out vec2 vYerel;
-		
-		void main()
-{	
-	vYerel = aPos;
-	vec2 p = aPos + uKonum;
-	gl_Position = vec4(p.x / uOran, p.y, 0.0, 1.0);
-}
-	)";
-
-	const char* fragmentKaynak = R"(
-#version 460 core
-in vec2 vYerel;
-out vec4 FragColor;
-
-void main()
-{
-	float mesafe = length(vYerel) - 0.4;
-	if (mesafe > 0.0) discard;
-	FragColor = vec4(1.0, 0.5, 0.2, 1.0);
-}
-			)";
-	Shader shader(vertexKaynak, fragmentKaynak);
+	std::string vertexKaynak = dosyaOku(yolYap(SHADER_KLASORU, "circle.vert"));
+	std::string fragmentKaynak = dosyaOku(yolYap(SHADER_KLASORU, "circle.frag"));
+	Shader shader(vertexKaynak.c_str(), fragmentKaynak.c_str());
 	shader.setFloat("uOran", oran);
 	Vec2 konum;
 	Uint64 oncekiZaman = SDL_GetTicksNS();
