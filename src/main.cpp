@@ -49,18 +49,24 @@ int main()
 	std::vector<float> koseler = {
 		-0.5f, -0.5f,
 		0.5f, -0.5f,
-		0.0f, 0.5f
+		0.5f, 0.5f,
+		-0.5f, -0.5f,
+		0.5f, 0.5f,
+		-0.5f, 0.5f
 	};
 
-	Mesh ucgen(koseler);
+	Mesh kare(koseler);
 
 	const char* vertexKaynak = R"(
 		#version 460 core
 		layout(location = 0) in vec2 aPos;	
 		uniform vec2 uKonum;
 		uniform float uOran;
+		out vec2 vYerel;
+		
 		void main()
 {	
+	vYerel = aPos;
 	vec2 p = aPos + uKonum;
 	gl_Position = vec4(p.x / uOran, p.y, 0.0, 1.0);
 }
@@ -68,10 +74,13 @@ int main()
 
 	const char* fragmentKaynak = R"(
 #version 460 core
+in vec2 vYerel;
 out vec4 FragColor;
 
 void main()
 {
+	float mesafe = length(vYerel) - 0.4;
+	if (mesafe > 0.0) discard;
 	FragColor = vec4(1.0, 0.5, 0.2, 1.0);
 }
 			)";
@@ -97,7 +106,7 @@ void main()
 		konum.x = sinirla(konum.x, -(oran - 0.5f), oran - 0.5f);
 		konum.y = sinirla(konum.y, -0.5f, 0.5f);
 		shader.setVec2("uKonum", konum);
-		ucgen.draw();
+		kare.draw();
 		window.swapBuffers();
 		
 	}
