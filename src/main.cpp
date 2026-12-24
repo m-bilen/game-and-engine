@@ -35,7 +35,10 @@ int main()
 		return 1;
 	}
 
-	Window window("game-and-engine", 1280, 720);
+	int genislik = 1280;
+	int yukseklik = 720;
+	float oran = (float)genislik / (float)yukseklik;
+	Window window("game-and-engine", genislik, yukseklik);
 	if (!window.isOpen())
 	{
 		return 1;
@@ -55,9 +58,11 @@ int main()
 		#version 460 core
 		layout(location = 0) in vec2 aPos;	
 		uniform vec2 uKonum;
+		uniform float uOran;
 		void main()
-{
-	gl_Position = vec4(aPos + uKonum, 0.0, 1.0);
+{	
+	vec2 p = aPos + uKonum;
+	gl_Position = vec4(p.x / uOran, p.y, 0.0, 1.0);
 }
 	)";
 
@@ -71,6 +76,7 @@ void main()
 }
 			)";
 	Shader shader(vertexKaynak, fragmentKaynak);
+	shader.setFloat("uOran", oran);
 	Vec2 konum;
 	Uint64 oncekiZaman = SDL_GetTicksNS();
 	float hiz = 0.5f;
@@ -88,7 +94,7 @@ void main()
 		yon.x = (float)(tuslar[SDL_SCANCODE_RIGHT] - tuslar[SDL_SCANCODE_LEFT]);
 		yon.y = (float)(tuslar[SDL_SCANCODE_UP] - tuslar[SDL_SCANCODE_DOWN]);
 		konum = konum + normalize(yon) * (hiz * delta);
-		konum.x = sinirla(konum.x, -0.5f, 0.5f );
+		konum.x = sinirla(konum.x, -(oran - 0.5f), oran - 0.5f);
 		konum.y = sinirla(konum.y, -0.5f, 0.5f);
 		shader.setVec2("uKonum", konum);
 		ucgen.draw();
